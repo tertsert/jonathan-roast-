@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonathan: A Rigorous Analysis</title>
+<meta name="description" content="A peer-reviewed* study proving, with graphs and logic, that Jonathan is a little butt cheek.">
+<style>
+  :root {
+    --bg: #fbf7f2; --card: #ffffff; --ink: #1f1a17; --muted: #6b625b; --line: #e6ddd3;
+    --a: #d9486b; --b: #3a7bd5; --c: #e8a33d; --d: #4aa77a; --e: #8a63d2;
+    --accent: #d9486b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16130f; --card: #211c18; --ink: #f3ece4; --muted: #a99d91; --line: #3a322b;
+      --a: #ff6f8e; --b: #6aa3ff; --c: #ffbe5c; --d: #6fd19f; --e: #b18cff; --accent: #ff6f8e;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16130f; --card: #211c18; --ink: #f3ece4; --muted: #a99d91; --line: #3a322b;
+    --a: #ff6f8e; --b: #6aa3ff; --c: #ffbe5c; --d: #6fd19f; --e: #b18cff; --accent: #ff6f8e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 Georgia, "Times New Roman", serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 16px 80px; }
+  header { text-align: center; margin-bottom: 40px; }
+  .kicker { font: 600 12px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(32px, 7vw, 56px); line-height: 1.05; margin: 12px 0; }
+  h2 { font-size: 26px; margin: 0 0 6px; }
+  .sub { color: var(--muted); font-style: italic; }
+  .authors { font: 14px system-ui, sans-serif; color: var(--muted); margin-top: 14px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 28px 24px; margin: 24px 0; }
+  .fig { font: 600 12px system-ui, sans-serif; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .caption { color: var(--muted); font-size: 15px; margin-top: 10px; }
+  svg { width: 100%; height: auto; display: block; font-family: system-ui, sans-serif; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 24px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .stat b { display: block; font: 700 30px system-ui, sans-serif; color: var(--accent); }
+  .stat span { font: 13px system-ui, sans-serif; color: var(--muted); }
+  .proof { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; }
+  .proof li { margin: 8px 0; }
+  .qed { text-align: right; font-weight: 700; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font: 13px system-ui, sans-serif; color: var(--muted); margin-top: 10px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  button { font: 600 15px system-ui, sans-serif; background: var(--accent); color: #fff; border: 0;
+    border-radius: 999px; padding: 12px 22px; cursor: pointer; }
+  #verdict { font: 700 20px system-ui, sans-serif; margin-top: 14px; min-height: 30px; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; font-family: system-ui, sans-serif; }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg);
+    font: 13px system-ui, sans-serif; padding: 6px 10px; border-radius: 6px; opacity: 0; transition: opacity .1s; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Journal of Applied Cheekonomics · Vol. 69</div>
+    <h1>On the Butt-Cheekiness of Jonathan</h1>
+    <div class="sub">A rigorous, data-driven proof that Jonathan is, in fact, a little butt cheek</div>
+    <div class="authors">Peer reviewed by: nobody · Funding: none · Conflicts of interest: all of them</div>
+  </header>
+
+  <section>
+    <div class="fig">Abstract</div>
+    <p>For years, scholars have suspected that Jonathan is a little butt cheek. Until now, this has
+    remained a hunch. In this paper we apply graphs, formal logic and an unreasonable amount of
+    confidence to settle the question once and for all. Our findings are conclusive (p&nbsp;&lt;&nbsp;0.0001,
+    n&nbsp;=&nbsp;1 Jonathan).</p>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>97.3%</b><span>Butt Cheek Index (BCI)</span></div>
+    <div class="stat"><b>0</b><span>Successful rebuttals</span></div>
+    <div class="stat"><b>2</b><span>Cheeks (estimated, Jonathan is one of them)</span></div>
+    <div class="stat"><b>∞</b><span>Times he said “nah that's not true”</span></div>
+  </div>
+
+  <section>
+    <div class="fig">Figure 1</div>
+    <h2>Butt Cheek Index, compared</h2>
+    <div id="bar"></div>
+    <p class="caption">Jonathan outscores an actual butt cheek. Researchers are still unsure how this is physically possible.</p>
+  </section>
+
+  <section>
+    <div class="fig">Figure 2</div>
+    <h2>Butt-cheekiness over time</h2>
+    <div id="line"></div>
+    <div class="legend"><span><i style="background:var(--a)"></i>Jonathan</span><span><i style="background:var(--muted)"></i>Normal person</span></div>
+    <p class="caption">Note the sharp spike around the time he got a phone. Scientists project he will reach full cheek by 2030.</p>
+  </section>
+
+  <section>
+    <div class="fig">Figure 3</div>
+    <h2>What Jonathan is made of</h2>
+    <div id="donut"></div>
+    <div class="legend" id="donut-legend"></div>
+    <p class="caption">Composition determined by staring at him for an uncomfortable amount of time.</p>
+  </section>
+
+  <section>
+    <div class="fig">Figure 4</div>
+    <h2>Shared properties</h2>
+    <div id="venn"></div>
+    <p class="caption">The overlap is not a coincidence.</p>
+  </section>
+
+  <section>
+    <div class="fig">Figure 5</div>
+    <h2>Talking vs. saying anything</h2>
+    <div id="scatter"></div>
+    <p class="caption">Each dot is one sentence Jonathan said. Line of best fit: flat. Like a cheek, but less useful.</p>
+  </section>
+
+  <section class="proof">
+    <div class="fig" style="font-family:system-ui">Theorem 1</div>
+    <h2 style="font-family:Georgia,serif">Jonathan is a little butt cheek.</h2>
+    <p><em>Proof.</em> Let <b>J</b> denote Jonathan and <b>C</b> the set of all little butt cheeks.</p>
+    <ol>
+      <li>All butt cheeks just sit there and contribute nothing. <span style="color:var(--muted)">(Axiom of Cheeks)</span></li>
+      <li>J just sits there and contributes nothing. <span style="color:var(--muted)">(Fig. 5, observed)</span></li>
+      <li>Butt cheeks come in pairs, and are never seen without their other half.</li>
+      <li>J is never seen without his best friend. <span style="color:var(--muted)">(Direct observation)</span></li>
+      <li>Butt cheeks are always behind. J is always running late. <span style="color:var(--muted)">(Lemma 1)</span></li>
+      <li>If x walks like a cheek and talks like a cheek, x ∈ C. <span style="color:var(--muted)">(Duck Typing Theorem)</span></li>
+      <li>From (1)–(5), J walks and talks like a cheek.</li>
+      <li>By (6), J ∈ C.</li>
+      <li>J is little. <span style="color:var(--muted)">(Self-evident)</span></li>
+    </ol>
+    <p>Therefore J is a <em>little</em> butt cheek.</p>
+    <p class="qed">∎ Q.E.D. (Quite Evidently a Dumbbutt)</p>
+  </section>
+
+  <section>
+    <div class="fig">Supplementary material</div>
+    <h2>Run the test yourself</h2>
+    <p>Our patented Cheek-O-Meter™ has been calibrated against thousands of real butt cheeks.</p>
+    <button id="test">Analyze Jonathan</button>
+    <div id="verdict"></div>
+  </section>
+
+  <footer>This is a joke between friends. Jonathan, we love you, you little butt cheek. 🍑</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const tip = document.getElementById("tip");
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function text(parent, x, y, str, attrs = {}) {
+  const t = el("text", Object.assign({ x, y, fill: "var(--muted)", "font-size": 13 }, attrs), parent);
+  t.textContent = str; return t;
+}
+function hover(node, label) {
+  node.style.cursor = "default";
+  node.addEventListener("mousemove", e => { tip.textContent = label; tip.style.opacity = 1;
+    tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; });
+  node.addEventListener("mouseleave", () => tip.style.opacity = 0);
+}
+function svg(id, w, h) { return el("svg", { viewBox: `0 0 ${w} ${h}`, role: "img" }, document.getElementById(id)); }
+
+// Figure 1: horizontal bars
+(() => {
+  const data = [["Jonathan", 97.3, "var(--a)"], ["An actual butt cheek", 91, "var(--c)"],
+    ["Average human", 22, "var(--b)"], ["A golden retriever", 4, "var(--d)"], ["The Pope", 1.5, "var(--e)"]];
+  const W = 760, rowH = 46, H = data.length * rowH + 30, L = 180;
+  const s = svg("bar", W, H);
+  [0, 25, 50, 75, 100].forEach(v => {
+    const x = L + (W - L - 50) * v / 100;
+    el("line", { x1: x, x2: x, y1: 0, y2: H - 24, stroke: "var(--line)" }, s);
+    text(s, x, H - 6, v, { "text-anchor": "middle", "font-size": 12 });
+  });
+  data.forEach(([name, v, c], i) => {
+    const y = i * rowH + 8, w = (W - L - 50) * v / 100;
+    text(s, L - 10, y + 21, name, { "text-anchor": "end", fill: "var(--ink)", "font-weight": i === 0 ? 700 : 400 });
+    const r = el("rect", { x: L, y, width: 0, height: 28, rx: 5, fill: c }, s);
+    r.animate([{ width: "0px" }, { width: w + "px" }], { duration: 900, delay: i * 120, fill: "forwards", easing: "ease-out" });
+    r.setAttribute("width", w);
+    text(s, L + w + 8, y + 19, v + "%", { fill: "var(--ink)", "font-weight": 700 });
+    hover(r, `${name}: ${v}% butt cheek`);
+  });
+})();
+
+// Figure 2: line over time
+(() => {
+  const years = [2008, 2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026];
+  const jon = [12, 15, 21, 30, 38, 52, 61, 74, 88, 97.3];
+  const norm = [20, 20, 21, 22, 21, 22, 23, 22, 22, 22];
+  const W = 760, H = 320, L = 44, R = 20, T = 16, B = 34;
+  const s = svg("line", W, H);
+  const x = i => L + (W - L - R) * i / (years.length - 1), y = v => T + (H - T - B) * (1 - v / 100);
+  [0, 25, 50, 75, 100].forEach(v => { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--line)" }, s);
+    text(s, L - 8, y(v) + 4, v, { "text-anchor": "end", "font-size": 12 }); });
+  years.forEach((yr, i) => { if (i % 2 === 0 || i === years.length - 1) text(s, x(i), H - 10, yr, { "text-anchor": "middle", "font-size": 12 }); });
+  const area = el("path", { d: `M${x(0)},${y(0)} ` + jon.map((v, i) => `L${x(i)},${y(v)}`).join(" ") + ` L${x(jon.length - 1)},${y(0)} Z`,
+    fill: "var(--a)", opacity: .12 }, s);
+  [[norm, "var(--muted)", "4 4"], [jon, "var(--a)", ""]].forEach(([d, c, dash]) => {
+    const p = el("path", { d: d.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" "), fill: "none", stroke: c, "stroke-width": 3, "stroke-dasharray": dash, "stroke-linejoin": "round" }, s);
+    if (!dash) { const len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+      p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 1600, fill: "forwards", easing: "ease-out" }); }
+  });
+  jon.forEach((v, i) => hover(el("circle", { cx: x(i), cy: y(v), r: 5, fill: "var(--card)", stroke: "var(--a)", "stroke-width": 2.5 }, s), `${years[i]}: ${v}% cheek`));
+  const ix = x(6), iy = y(61);
+  el("line", { x1: ix, y1: iy - 10, x2: ix - 60, y2: iy - 60, stroke: "var(--ink)" }, s);
+  text(s, ix - 64, iy - 66, "got a phone", { "text-anchor": "end", fill: "var(--ink)", "font-weight": 600 });
+})();
+
+// Figure 3: donut
+(() => {
+  const data = [["Pure cheek", 46, "var(--a)"], ["Snack crumbs", 18, "var(--c)"], ["Bad takes", 16, "var(--b)"],
+    ["Excuses", 13, "var(--e)"], ["Actual brain", 2, "var(--d)"], ["Unknown (probably also cheek)", 5, "var(--muted)"]];
+  const W = 760, H = 300, cx = W / 2, cy = 150, r = 120, ir = 72;
+  const s = svg("donut", W, H);
+  let a0 = -Math.PI / 2; const tot = data.reduce((t, d) => t + d[1], 0);
+  data.forEach(([name, v, c]) => {
+    const a1 = a0 + 2 * Math.PI * v / tot, big = a1 - a0 > Math.PI ? 1 : 0;
+    const P = (rad, a) => `${cx + rad * Math.cos(a)},${cy + rad * Math.sin(a)}`;
+    const p = el("path", { d: `M${P(r, a0)} A${r},${r} 0 ${big} 1 ${P(r, a1)} L${P(ir, a1)} A${ir},${ir} 0 ${big} 0 ${P(ir, a0)} Z`,
+      fill: c, stroke: "var(--card)", "stroke-width": 2 }, s);
+    hover(p, `${name}: ${v}%`); a0 = a1;
+  });
+  text(s, cx, cy - 2, "🍑", { "text-anchor": "middle", "font-size": 40, fill: "var(--ink)" });
+  text(s, cx, cy + 30, "100% Jonathan", { "text-anchor": "middle", "font-size": 13 });
+  document.getElementById("donut-legend").innerHTML = data.map(([n, v, c]) => `<span><i style="background:${c}"></i>${n} (${v}%)</span>`).join("");
+})();
+
+// Figure 4: Venn
+(() => {
+  const W = 760, H = 330; const s = svg("venn", W, H);
+  const cs = [[300, 140, "var(--a)", "Butt cheeks", 200, 40], [460, 140, "var(--b)", "Things that sit around all day", 560, 40], [380, 230, "var(--c)", "Things that make weird noises", 380, 322]];
+  cs.forEach(([x, y, c, l, lx, ly]) => { el("circle", { cx: x, cy: y, r: 120, fill: c, "fill-opacity": .22, stroke: c, "stroke-width": 2 }, s);
+    text(s, lx, ly, l, { "text-anchor": "middle", fill: "var(--ink)", "font-weight": 600 }); });
+  text(s, 380, 172, "JONATHAN", { "text-anchor": "middle", fill: "var(--ink)", "font-weight": 800, "font-size": 18 });
+  text(s, 380, 192, "(dead center)", { "text-anchor": "middle", "font-size": 12 });
+  text(s, 470, 120, "couch", { "text-anchor": "middle", "font-size": 12 });
+  text(s, 280, 220, "whoopee cushion", { "text-anchor": "middle", "font-size": 12 });
+})();
+
+// Figure 5: scatter
+(() => {
+  const W = 760, H = 320, L = 50, R = 20, T = 16, B = 40;
+  const s = svg("scatter", W, H);
+  const x = v => L + (W - L - R) * v / 100, y = v => T + (H - T - B) * (1 - v / 100);
+  [0, 50, 100].forEach(v => { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--line)" }, s); text(s, L - 8, y(v) + 4, v, { "text-anchor": "end", "font-size": 12 }); });
+  text(s, (L + W - R) / 2, H - 6, "Words spoken →", { "text-anchor": "middle", "font-size": 12 });
+  text(s, 14, (T + H - B) / 2, "Meaning →", { "text-anchor": "middle", "font-size": 12, transform: `rotate(-90 14 ${(T + H - B) / 2})` });
+  const quotes = ["\"bro trust me\"", "\"nah that's not true\"", "\"wait what\"", "\"I was gonna say that\"", "\"huh?\"", "\"that's crazy\"", "\"lowkey\"", "\"it's not my fault\""];
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 60; i++) {
+    const wx = 4 + rnd() * 94, my = 1 + rnd() * 7;
+    hover(el("circle", { cx: x(wx), cy: y(my), r: 5, fill: "var(--a)", "fill-opacity": .7 }, s), quotes[i % quotes.length]);
+  }
+  el("line", { x1: x(0), x2: x(100), y1: y(4), y2: y(4), stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "6 4" }, s);
+  text(s, x(99), y(4) - 10, "R² = 0.00 (impressively flat)", { "text-anchor": "end", fill: "var(--ink)", "font-weight": 600 });
+})();
+
+// Cheek-O-Meter
+(() => {
+  const verdicts = ["Result: 100% little butt cheek. Confirmed.", "Result: Machine overheated from cheekiness. Still a butt cheek.",
+    "Result: Error — sample too cheeky to measure.", "Result: Retested. Somehow even more butt cheek.", "Result: Butt cheek. Results replicated. Science is settled."];
+  let n = 0; const v = document.getElementById("verdict"), b = document.getElementById("test");
+  b.addEventListener("click", () => {
+    b.disabled = true; let p = 0;
+    const iv = setInterval(() => { p += 7; v.textContent = `Analyzing… ${Math.min(p, 100)}%`;
+      if (p >= 100) { clearInterval(iv); v.textContent = "🍑 " + verdicts[n++ % verdicts.length]; b.disabled = false; b.textContent = "Analyze again"; } }, 60);
+  });
+})();
+</script>
+</body>
+</html>
