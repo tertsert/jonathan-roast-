@@ -49,6 +49,20 @@
     border-radius: 999px; padding: 12px 22px; cursor: pointer; }
   #verdict { font: 700 20px system-ui, sans-serif; margin-top: 14px; min-height: 30px; }
   footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; font-family: system-ui, sans-serif; }
+  .pop { position: fixed; z-index: 50; width: 250px; max-width: calc(100vw - 32px); background: var(--card);
+    border: 3px solid var(--accent); border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    font: 15px/1.4 system-ui, sans-serif; color: var(--ink); text-align: center; padding: 18px 14px 14px;
+    animation: popin .25s ease-out; }
+  .pop .big { font-size: 46px; line-height: 1; display: block; animation: wobble 1s ease-in-out infinite; }
+  .pop b { display: block; margin: 8px 0 4px; color: var(--accent); }
+  .pop .x { position: absolute; top: 6px; right: 8px; width: 26px; height: 26px; padding: 0; border-radius: 50%;
+    font-size: 14px; line-height: 26px; transition: transform .15s; }
+  .pop .ok { margin-top: 10px; padding: 8px 16px; font-size: 13px; }
+  .pop.mega { width: min(440px, calc(100vw - 32px)); left: 50% !important; top: 50% !important; transform: translate(-50%, -50%);
+    font-size: 18px; animation: none; }
+  .pop.mega .big { font-size: 90px; }
+  @keyframes popin { from { transform: scale(.3) rotate(-10deg); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes wobble { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg) scale(1.1); } }
   .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg);
     font: 13px system-ui, sans-serif; padding: 6px 10px; border-radius: 6px; opacity: 0; transition: opacity .1s; }
 </style>
@@ -141,7 +155,7 @@
     <div id="verdict"></div>
   </section>
 
-  <footer>This is a joke between friends. Jonathan, we love you, you little butt cheek. 🍑</footer>
+  <footer>These findings are final and not open to appeal. Jonathan is a little butt cheek. 🍑</footer>
 </div>
 <div class="tip" id="tip"></div>
 
@@ -259,6 +273,50 @@ function svg(id, w, h) { return el("svg", { viewBox: `0 0 ${w} ${h}`, role: "img
   }
   el("line", { x1: x(0), x2: x(100), y1: y(4), y2: y(4), stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "6 4" }, s);
   text(s, x(99), y(4) - 10, "R² = 0.00 (impressively flat)", { "text-anchor": "end", fill: "var(--ink)", "font-weight": 600 });
+})();
+
+// Butt cheek pop-ups (incessant, by design)
+(() => {
+  const msgs = [
+    ["ALERT", "Jonathan detected nearby. He is a little butt cheek."],
+    ["WARNING", "You have scrolled past 1 (one) butt cheek. It was Jonathan."],
+    ["BREAKING NEWS", "Scientists confirm: still a butt cheek."],
+    ["REMINDER", "Have you remembered that Jonathan is a little butt cheek today?"],
+    ["SYSTEM NOTICE", "Cheek levels critical. Source: Jonathan."],
+    ["CONGRATULATIONS", "You are the 1,000,000th person to agree Jonathan is a butt cheek!"],
+    ["UPDATE AVAILABLE", "Jonathan v2.0 — now 12% more cheek."],
+    ["ARE YOU SURE?", "Closing this does not make Jonathan less of a butt cheek."],
+  ];
+  const MAX = 30;
+  let count = 0;
+  function spawn(mega) {
+    if (document.querySelectorAll(".pop").length >= MAX) return;
+    const [title, body] = msgs[Math.floor(Math.random() * msgs.length)];
+    const p = document.createElement("div");
+    p.className = "pop" + (mega ? " mega" : "");
+    p.innerHTML = `<button class="x" aria-label="Close">✕</button><span class="big">🍑</span><b>${title}</b>${body}
+      <br><button class="ok">${["I agree", "Yes he is", "Confirm", "Accept cheek"][Math.floor(Math.random() * 4)]}</button>`;
+    p.style.left = Math.random() * Math.max(0, innerWidth - 270) + "px";
+    p.style.top = Math.random() * Math.max(0, innerHeight - 230) + "px";
+    p.style.rotate = (Math.random() * 16 - 8) + "deg";
+    const x = p.querySelector(".x");
+    let dodges = Math.floor(Math.random() * 4); // close button runs away a few times
+    x.addEventListener("mouseenter", () => {
+      if (dodges-- > 0) x.style.transform = `translate(${Math.random() * 160 - 180}px, ${Math.random() * 140}px)`;
+    });
+    const close = () => {
+      p.remove();
+      if (Math.random() < 0.6) { spawn(); spawn(); } // hydra rules: close one, get two
+    };
+    x.addEventListener("click", close);
+    p.querySelector(".ok").addEventListener("click", () => { p.remove(); spawn(); });
+    document.body.appendChild(p);
+    count++;
+  }
+  setTimeout(() => spawn(true), 800);
+  setInterval(() => spawn(), 1500);
+  setInterval(() => spawn(true), 12000);
+  addEventListener("scroll", () => { if (Math.random() < 0.04) spawn(); }, { passive: true });
 })();
 
 // Cheek-O-Meter
